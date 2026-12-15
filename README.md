@@ -105,9 +105,9 @@ The BUILD_GUIDE walks you through:
 
 ## Quick Start
 
-1. Open [BUILD_GUIDE.ipynb](./BUILD_GUIDE.ipynb)
-2. Answer all 18 design questions
-3. Create a design document
-4. Follow the 8-step implementation guide
-5. Test your API with curl
+1. Open [BUILD_GUIDE.ipynb](./student_guide/BUILD_GUIDE.md)
+3. Answer all 18 design questions
+4. Create a design document
+5. Follow the 8-step implementation guide
+6. Test your API with curl
 
