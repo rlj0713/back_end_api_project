@@ -26,11 +26,9 @@ def get_user(user_id):
 def create_user():
     data = request.get_json()
     
-    # Validate required fields
     if not data or not all(key in data for key in ['id', 'name', 'email', 'password']):
         return jsonify({'error': 'Missing required fields: id, name, email, password'}), 400
-    
-    # Check if user already exists
+
     if User.query.get(data['id']):
         return jsonify({'error': 'User with this ID already exists'}), 400
     
@@ -112,11 +110,9 @@ def get_club(club_id):
 def create_club():
     data = request.get_json()
     
-    # Validate required fields
     if not data or not all(key in data for key in ['id', 'name']):
         return jsonify({'error': 'Missing required fields: id, name'}), 400
     
-    # Check if club already exists
     if Club.query.get(data['id']):
         return jsonify({'error': 'Club with this ID already exists'}), 400
     
