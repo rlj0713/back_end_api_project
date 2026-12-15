@@ -10,7 +10,10 @@ clubs_bp = Blueprint('clubs', __name__, url_prefix='/clubs')
 @users_bp.route('', methods=['GET'])
 def get_users():
     users = User.query.all()
-    return jsonify([user.to_dict() for user in users])
+    result = []
+    for user in users:
+        result.append(user.to_dict())
+    return jsonify(result)
 
 @users_bp.route('/<id>', methods=['GET'])
 def get_user(id):
@@ -54,7 +57,10 @@ def delete_user(id):
 @clubs_bp.route('', methods=['GET'])
 def get_clubs():
     clubs = Club.query.all()
-    return jsonify([club.to_dict() for club in clubs])
+    result = []
+    for club in clubs:
+        result.append(club.to_dict())
+    return jsonify(result)
 
 @clubs_bp.route('/<id>', methods=['GET'])
 def get_club(id):
