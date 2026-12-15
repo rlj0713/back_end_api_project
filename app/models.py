@@ -2,14 +2,19 @@ from datetime import datetime
 from app import db
 
 class User(db.Model):
-    __tablename__ = 'users'
-    
     id = db.Column(db.String(50), primary_key=True)
-    name = db.Column(db.String(255), nullable=False)
-    email = db.Column(db.String(255), unique=True, nullable=False)
-    password = db.Column(db.String(255), nullable=False)
-    avatar = db.Column(db.String(500), nullable=True)
+    name = db.Column(db.String(255))
+    email = db.Column(db.String(255))
+    password = db.Column(db.String(255))
+    avatar = db.Column(db.String(500))
     createdAt = db.Column(db.DateTime, default=datetime.utcnow)
+    
+    def __init__(self, id, name, email, password, avatar):
+        self.id = id
+        self.name = name
+        self.email = email
+        self.password = password
+        self.avatar = avatar
     
     def to_dict(self):
         return {
@@ -18,22 +23,23 @@ class User(db.Model):
             'email': self.email,
             'password': self.password,
             'avatar': self.avatar,
-            'createdAt': self.createdAt.isoformat() + 'Z' if self.createdAt else None
+            'createdAt': self.createdAt.isoformat() + 'Z'
         }
-    
-    def __repr__(self):
-        return f'<User {self.id}: {self.name}>'
-
 
 class Club(db.Model):
-    __tablename__ = 'clubs'
-    
     id = db.Column(db.String(50), primary_key=True)
-    name = db.Column(db.String(255), nullable=False)
-    description = db.Column(db.Text, nullable=True)
-    thumbnail = db.Column(db.String(500), nullable=True)
+    name = db.Column(db.String(255))
+    description = db.Column(db.Text)
+    thumbnail = db.Column(db.String(500))
     createdAt = db.Column(db.DateTime, default=datetime.utcnow)
     users = db.Column(db.JSON, default=list)
+    
+    def __init__(self, id, name, description, thumbnail, users):
+        self.id = id
+        self.name = name
+        self.description = description
+        self.thumbnail = thumbnail
+        self.users = users
     
     def to_dict(self):
         return {
@@ -42,8 +48,6 @@ class Club(db.Model):
             'description': self.description,
             'thumbnail': self.thumbnail,
             'users': self.users or [],
-            'createdAt': self.createdAt.isoformat() + 'Z' if self.createdAt else None
+            'createdAt': self.createdAt.isoformat() + 'Z'
         }
-    
-    def __repr__(self):
-        return f'<Club {self.id}: {self.name}>'
+
