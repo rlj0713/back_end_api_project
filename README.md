@@ -81,7 +81,7 @@ curl http://localhost:5000/clubs
 curl -X POST http://localhost:5000/clubs \
   -H "Content-Type: application/json" \
   -d '{
-    "id": "10",
+    "id": "18",
     "name": "New Club",
     "description": "A new club",
     "thumbnail": "https://example.com/thumb.jpg",
