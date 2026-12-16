@@ -54,7 +54,7 @@ curl http://localhost:5000/users/1
 curl -X POST http://localhost:5000/users \
   -H "Content-Type: application/json" \
   -d '{
-    "id": "10",
+    "id": "58",
     "name": "John Doe",
     "email": "john@example.com",
     "password": "pass123",
@@ -62,7 +62,7 @@ curl -X POST http://localhost:5000/users \
   }'
 
 # Update a user
-curl -X PUT http://localhost:5000/users/1 \
+curl -X PUT http://localhost:5000/users/58 \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Jane Doe",
@@ -72,7 +72,7 @@ curl -X PUT http://localhost:5000/users/1 \
   }'
 
 # Delete a user
-curl -X DELETE http://localhost:5000/users/1
+curl -X DELETE http://localhost:5000/users/58
 
 # Get all clubs
 curl http://localhost:5000/clubs
