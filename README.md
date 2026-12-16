@@ -95,7 +95,7 @@ curl -X POST http://localhost:5000/clubs \
 
 Now that you understand the concepts from the Flask Bootcamp, you're ready to build your own API!
 
-**Complete guide available in:** [BUILD_GUIDE.ipynb](./BUILD_GUIDE.ipynb)
+**Complete guide available in:** [BUILD_GUIDE.ipynb](./FLASK_BOOTCAMP_DAY_7_10.ipynb)
 
 The BUILD_GUIDE walks you through:
 
@@ -105,7 +105,7 @@ The BUILD_GUIDE walks you through:
 
 ## Quick Start
 
-1. Open [BUILD_GUIDE.ipynb](./student_guide/BUILD_GUIDE.md)
+1. Open [BUILD_GUIDE.ipynb](./student_guide/FLASK_BOOTCAMP_DAY_7_10.ipynb)
 3. Answer all 18 design questions
 4. Create a design document
 5. Follow the 8-step implementation guide
